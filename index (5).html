@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MarioApP</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#c8102e;
+}
+
+/* TOPO */
+
+.topo{
+    width:100%;
+    padding:14px;
+    text-align:center;
+    background:#8b0000;
+    color:white;
+    font-size:34px;
+    font-weight:bold;
+    letter-spacing:3px;
+    border-bottom:4px solid white;
+    text-shadow:3px 3px 0 black;
+}
+
+/* GAME */
+
+.game{
+    position:relative;
+    width:100%;
+    height:82vh;
+    overflow:hidden;
+    background:linear-gradient(to top,#8b0000,#c8102e);
+    transition:1s;
+}
+
+/* FUNDOS */
+
+.level1{
+    background:linear-gradient(to top,#8b0000,#c8102e);
+}
+
+.level2{
+    background:linear-gradient(to top,#001f5c,#00a2ff);
+}
+
+.level3{
+    background:linear-gradient(to top,#004d00,#00cc66);
+}
+
+.level4{
+    background:linear-gradient(to top,#222,#666);
+}
+
+/* NOME */
+
+.background-name{
+    position:absolute;
+    width:100%;
+    top:30%;
+    text-align:center;
+
+    font-size:42px;
+    font-weight:bold;
+
+    color:rgba(255,255,255,0.20);
+
+    transform:rotate(-6deg);
+
+    z-index:1;
+}
+
+/* CHÃO */
+
+.ground{
+    position:absolute;
+    bottom:0;
+    width:400%;
+    height:60px;
+
+    background:repeating-linear-gradient(
+        90deg,
+        white,
+        white 25px,
+        #ddd 25px,
+        #ddd 50px
+    );
+
+    animation:groundMove 1s linear infinite;
+}
+
+@keyframes groundMove{
+
+    from{
+        transform:translateX(0);
+    }
+
+    to{
+        transform:translateX(-50px);
+    }
+
+}
+
+/* MARIO */
+
+.mario{
+    position:absolute;
+    left:70px;
+    bottom:60px;
+
+    width:50px;
+    height:80px;
+
+    z-index:5;
+
+    transition:0.3s;
+}
+
+/* INVISÍVEL */
+
+.invisible{
+    opacity:0.2;
+}
+
+/* VOAR */
+
+.fly{
+    animation:fly 4s linear forwards;
+}
+
+@keyframes fly{
+
+    0%{
+        bottom:60px;
+    }
+
+    30%{
+        bottom:220px;
+    }
+
+    70%{
+        bottom:220px;
+    }
+
+    100%{
+        bottom:60px;
+    }
+
+}
+
+/* BONÉ */
+
+.hat{
+    position:absolute;
+    top:0;
+    left:10px;
+
+    width:32px;
+    height:12px;
+
+    background:red;
+
+    border:3px solid black;
+    border-radius:10px 10px 4px 4px;
+}
+
+/* ROSTO */
+
+.face{
+    position:absolute;
+
+    top:10px;
+    left:12px;
+
+    width:28px;
+    height:28px;
+
+    background:#ffd6b3;
+
+    border:3px solid black;
+    border-radius:50%;
+}
+
+/* OLHOS */
+
+.eye1,
+.eye2{
+    position:absolute;
+
+    top:9px;
+
+    width:4px;
+    height:7px;
+
+    background:black;
+}
+
+.eye1{
+    left:7px;
+}
+
+.eye2{
+    right:7px;
+}
+
+/* BIGODE */
+
+.mustache{
+    position:absolute;
+
+    bottom:5px;
+    left:5px;
+
+    width:16px;
+    height:5px;
+
+    background:black;
+
+    border-radius:10px;
+}
+
+/* CORPO */
+
+.body{
+    position:absolute;
+
+    top:38px;
+    left:14px;
+
+    width:22px;
+    height:24px;
+
+    background:#0047ab;
+
+    border:3px solid black;
+
+    border-radius:6px;
+}
+
+/* CAMISA */
+
+.shirt{
+    position:absolute;
+
+    top:3px;
+    left:-3px;
+
+    width:22px;
+    height:10px;
+
+    background:red;
+
+    color:white;
+
+    font-size:5px;
+    font-weight:bold;
+
+    text-align:center;
+    line-height:10px;
+
+    border-radius:4px;
+}
+
+/* BRAÇOS */
+
+.arm1,
+.arm2{
+    position:absolute;
+
+    top:45px;
+
+    width:14px;
+    height:4px;
+
+    background:#ffd6b3;
+}
+
+.arm1{
+    left:-2px;
+    transform:rotate(25deg);
+}
+
+.arm2{
+    right:-2px;
+    transform:rotate(-25deg);
+}
+
+/* PERNAS */
+
+.legs{
+    position:absolute;
+
+    bottom:-2px;
+    left:12px;
+
+    width:26px;
+    height:18px;
+}
+
+.leg{
+    position:absolute;
+
+    width:7px;
+    height:18px;
+
+    background:black;
+
+    border-radius:4px;
+
+    animation:run 0.2s infinite alternate;
+}
+
+.left{
+    left:0;
+}
+
+.right{
+    right:0;
+    animation-delay:0.1s;
+}
+
+@keyframes run{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(4px);
+    }
+
+}
+
+/* GUARDA CHUVA */
+
+.umbrella{
+    position:absolute;
+
+    top:-18px;
+    left:-8px;
+
+    width:65px;
+    height:22px;
+
+    background:#ffea00;
+
+    border:3px solid black;
+
+    border-radius:40px 40px 0 0;
+
+    display:none;
+}
+
+.umbrella::after{
+    content:'';
+
+    position:absolute;
+
+    width:4px;
+    height:28px;
+
+    background:black;
+
+    left:28px;
+    top:18px;
+}
+
+/* PULO */
+
+.jump{
+    animation:jump 600ms ease-out;
+}
+
+@keyframes jump{
+
+    0%{
+        bottom:60px;
+    }
+
+    50%{
+        bottom:185px;
+    }
+
+    100%{
+        bottom:60px;
+    }
+
+}
+
+/* OBSTÁCULO */
+
+.obstacle{
+    position:absolute;
+
+    bottom:60px;
+    right:-40px;
+
+    width:20px;
+    height:30px;
+
+    background:#00ff66;
+
+    border:3px solid black;
+    border-radius:6px;
+
+    z-index:4;
+}
+
+/* PÁSSARO */
+
+.bird{
+    position:absolute;
+
+    bottom:145px;
+    right:-80px;
+
+    width:48px;
+    height:18px;
+
+    background:white;
+
+    border:3px solid black;
+    border-radius:20px;
+
+    display:none;
+
+    z-index:4;
+}
+
+/* CHUVA */
+
+.rain,
+.umbrellaRain{
+    position:absolute;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    display:none;
+}
+
+/* GOTAS */
+
+.drop,
+.umbrellaDrop{
+    position:absolute;
+
+    width:2px;
+    height:12px;
+
+    background:#9be7ff;
+
+    opacity:0.9;
+
+    border-radius:10px;
+
+    animation:rainFall linear infinite;
+}
+
+@keyframes rainFall{
+
+    from{
+        transform:translateY(-100px);
+    }
+
+    to{
+        transform:translateY(100vh);
+    }
+
+}
+
+/* SCORE */
+
+.scoreboard{
+    position:absolute;
+
+    top:10px;
+    right:15px;
+
+    color:white;
+
+    text-align:right;
+
+    z-index:10;
+}
+
+.score{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.record{
+    font-size:18px;
+}
+
+/* BOTÕES */
+
+.controls{
+    position:absolute;
+    top:10px;
+    left:10px;
+
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+
+    z-index:20;
+}
+
+button{
+    padding:10px;
+
+    border:none;
+    border-radius:10px;
+
+    background:black;
+    color:white;
+
+    font-size:13px;
+    font-weight:bold;
+}
+
+/* GAME OVER */
+
+.gameOver{
+    position:absolute;
+
+    width:100%;
+    top:38%;
+
+    text-align:center;
+
+    color:white;
+    font-size:45px;
+    font-weight:bold;
+
+    text-shadow:4px 4px 0 black;
+
+    display:none;
+
+    z-index:20;
+}
+
+/* INFO */
+
+.info{
+    width:100%;
+    padding:12px;
+
+    background:#8b0000;
+
+    color:white;
+
+    text-align:center;
+
+    font-size:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="topo">
+    MarioApP
+</div>
+
+<div class="game level1" id="game">
+
+    <div class="background-name">
+        João Felipe • Irmão do Jorel
+    </div>
+
+    <!-- BOTÕES -->
+
+    <div class="controls">
+
+        <button id="pauseBtn">
+            ⏸ Pause
+        </button>
+
+        <button id="invisibleBtn">
+            👻 Invisível (3)
+        </button>
+
+        <button id="umbrellaBtn">
+            ☂ Guarda Chuva (3)
+        </button>
+
+    </div>
+
+    <!-- SCORE -->
+
+    <div class="scoreboard">
+
+        <div class="score" id="score">
+            0
+        </div>
+
+        <div class="record" id="record">
+            Recorde: 0
+        </div>
+
+    </div>
+
+    <!-- GAME OVER -->
+
+    <div class="gameOver" id="gameOver">
+        GAME OVER
+        <br>
+        Toque para reiniciar
+    </div>
+
+    <!-- MARIO -->
+
+    <div class="mario" id="mario">
+
+        <div class="umbrella" id="umbrella"></div>
+
+        <div class="hat"></div>
+
+        <div class="face">
+
+            <div class="eye1"></div>
+
+            <div class="eye2"></div>
+
+            <div class="mustache"></div>
+
+        </div>
+
+        <div class="body">
+
+            <div class="shirt">
+                MarioApP
+            </div>
+
+        </div>
+
+        <div class="arm1"></div>
+
+        <div class="arm2"></div>
+
+        <div class="legs">
+
+            <div class="leg left"></div>
+
+            <div class="leg right"></div>
+
+        </div>
+
+    </div>
+
+    <!-- OBSTÁCULO -->
+
+    <div class="obstacle" id="obstacle"></div>
+
+    <!-- PÁSSARO -->
+
+    <div class="bird" id="bird"></div>
+
+    <!-- CHUVA NORMAL -->
+
+    <div class="rain" id="rain"></div>
+
+    <!-- CHUVA GUARDA CHUVA -->
+
+    <div class="umbrellaRain" id="umbrellaRain"></div>
+
+    <!-- CHÃO -->
+
+    <div class="ground"></div>
+
+</div>
+
+<div class="info">
+    Toque na tela para pular
+</div>
+
+<script>
+
+const game =
+document.getElementById('game');
+
+const mario =
+document.getElementById('mario');
+
+const obstacle =
+document.getElementById('obstacle');
+
+const bird =
+document.getElementById('bird');
+
+const rain =
+document.getElementById('rain');
+
+const umbrellaRain =
+document.getElementById('umbrellaRain');
+
+const umbrella =
+document.getElementById('umbrella');
+
+const scoreText =
+document.getElementById('score');
+
+const recordText =
+document.getElementById('record');
+
+const gameOver =
+document.getElementById('gameOver');
+
+const pauseBtn =
+document.getElementById('pauseBtn');
+
+const invisibleBtn =
+document.getElementById('invisibleBtn');
+
+const umbrellaBtn =
+document.getElementById('umbrellaBtn');
+
+/* VARIÁVEIS */
+
+let score = 0;
+
+let running = true;
+
+let paused = false;
+
+let invisible = false;
+
+let flying = false;
+
+let invisibleUses = 3;
+
+let umbrellaUses = 3;
+
+let speed = 7;
+
+let obstacleX = window.innerWidth;
+
+let birdX = window.innerWidth + 500;
+
+let record =
+localStorage.getItem(
+'marioapp_record'
+) || 0;
+
+/* RECORD */
+
+recordText.innerHTML =
+'Recorde: ' + record;
+
+/* CHUVA NORMAL */
+
+for(let i = 0; i < 120; i++){
+
+    const drop =
+    document.createElement('div');
+
+    drop.classList.add('drop');
+
+    drop.style.left =
+    Math.random() * 100 + '%';
+
+    drop.style.animationDuration =
+    (0.4 + Math.random()) + 's';
+
+    rain.appendChild(drop);
+}
+
+/* CHUVA GUARDA CHUVA */
+
+for(let i = 0; i < 80; i++){
+
+    const drop =
+    document.createElement('div');
+
+    drop.classList.add(
+    'umbrellaDrop'
+    );
+
+    drop.style.left =
+    Math.random() * 100 + '%';
+
+    drop.style.animationDuration =
+    (0.3 + Math.random()) + 's';
+
+    umbrellaRain.appendChild(drop);
+}
+
+/* PULO */
+
+function jump(){
+
+    if(!mario.classList.contains('jump')
+    && running
+    && !paused
+    && !flying){
+
+        mario.classList.add('jump');
+
+        setTimeout(() => {
+
+            mario.classList.remove(
+            'jump'
+            );
+
+        },600);
+
+    }
+
+}
+
+/* TOQUE */
+
+function action(){
+
+    if(running){
+
+        jump();
+
+    }else{
+
+        location.reload();
+
+    }
+
+}
+
+document.addEventListener(
+'click',
+action
+);
+
+document.addEventListener(
+'touchstart',
+action
+);
+
+/* PAUSA */
+
+pauseBtn.onclick = () => {
+
+    paused = !paused;
+
+    pauseBtn.innerHTML =
+    paused
+    ? '▶ Play'
+    : '⏸ Pause';
+
+};
+
+/* INVISÍVEL */
+
+invisibleBtn.onclick = () => {
+
+    if(invisibleUses > 0
+    && !invisible){
+
+        invisibleUses--;
+
+        invisible = true;
+
+        mario.classList.add(
+        'invisible'
+        );
+
+        invisibleBtn.innerHTML =
+        '👻 Invisível (' +
+        invisibleUses + ')';
+
+        setTimeout(() => {
+
+            invisible = false;
+
+            mario.classList.remove(
+            'invisible'
+            );
+
+        },5000);
+
+    }
+
+};
+
+/* GUARDA CHUVA */
+
+umbrellaBtn.onclick = () => {
+
+    if(!flying
+    && umbrellaUses > 0){
+
+        umbrellaUses--;
+
+        flying = true;
+
+        umbrella.style.display =
+        'block';
+
+        umbrellaRain.style.display =
+        'block';
+
+        mario.classList.add('fly');
+
+        umbrellaBtn.innerHTML =
+        '☂ Guarda Chuva (' +
+        umbrellaUses + ')';
+
+        /* SUMIR PÁSSAROS */
+
+        bird.style.display =
+        'none';
+
+        setTimeout(() => {
+
+            mario.classList.remove(
+            'fly'
+            );
+
+            umbrella.style.display =
+            'none';
+
+            umbrellaRain.style.display =
+            'none';
+
+            flying = false;
+
+        },4000);
+
+    }
+
+};
+
+/* LOOP */
+
+function loop(){
+
+    requestAnimationFrame(loop);
+
+    if(!running || paused) return;
+
+    speed += 0.002;
+
+    score++;
+
+    scoreText.innerHTML = score;
+
+    /* TROCAR FUNDO */
+
+    if(score >= 1000){
+
+        game.className =
+        'game level2';
+    }
+
+    if(score >= 2000){
+
+        game.className =
+        'game level3';
+    }
+
+    if(score >= 3000){
+
+        game.className =
+        'game level4';
+
+        rain.style.display =
+        'block';
+    }
+
+    /* RECORD */
+
+    if(score > record){
+
+        record = score;
+
+        localStorage.setItem(
+        'marioapp_record',
+        record
+        );
+
+        recordText.innerHTML =
+        'Recorde: ' + record;
+    }
+
+    /* OBSTÁCULO */
+
+    obstacleX -= speed;
+
+    obstacle.style.right =
+    (window.innerWidth -
+    obstacleX) + 'px';
+
+    if(obstacleX < -60){
+
+        obstacleX =
+        window.innerWidth +
+        Math.random() * 300;
+    }
+
+    /* PÁSSARO */
+
+    if(score > 250
+    && !flying){
+
+        bird.style.display =
+        'block';
+
+        birdX -= speed + 1.5;
+
+        bird.style.right =
+        (window.innerWidth -
+        birdX) + 'px';
+
+        bird.style.bottom =
+        (130 +
+        Math.random() * 40)
+        + 'px';
+
+        if(birdX < -100){
+
+            birdX =
+            window.innerWidth +
+            Math.random() * 700;
+        }
+
+    }
+
+    /* POSIÇÃO */
+
+    const marioPosition =
+    +window.getComputedStyle(
+    mario
+    ).bottom.replace('px','');
+
+    /* COLISÃO */
+
+    if(!invisible
+    && !flying){
+
+        if(obstacleX < 120
+        && obstacleX > 50
+        && marioPosition < 100){
+
+            finishGame();
+        }
+
+        if(score > 250){
+
+            if(birdX < 130
+            && birdX > 40
+            && marioPosition > 100){
+
+                finishGame();
+            }
+
+        }
+
+    }
+
+}
+
+/* GAME OVER */
+
+function finishGame(){
+
+    running = false;
+
+    gameOver.style.display =
+    'block';
+
+    if(navigator.vibrate){
+
+        navigator.vibrate(
+        [300,100,300,100,500]
+        );
+    }
+
+}
+
+/* INICIAR */
+
+loop();
+
+</script>
+
+</body>
+</html>
